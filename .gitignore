@@ -1,0 +1,15 @@
+
+envfile.env
+*.env
+.env
+node_modules/
+
+envfile.env
+*.env
+.env
+node_modules/
+
+envfile.env
+*.env
+.env
+node_modules/
