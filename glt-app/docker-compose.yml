@@ -1,0 +1,40 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"   # lets a locally-run backend (uvicorn) use this database too
+    volumes:
+      - mongo_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    # cache only: old entries are evicted when memory is full, and nothing is written to disk
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      mongo:
+        condition: service_started
+      redis:
+        condition: service_healthy   # (the app also works if Redis is down: it just translates without the cache)
+    ports:
+      - "8000:8000"
+    volumes:
+      - app_data:/app/data   # uploads + auto-generated login secret
+
+volumes:
+  mongo_data:
+  app_data:
