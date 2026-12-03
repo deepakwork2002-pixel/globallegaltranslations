@@ -1,4 +1,4 @@
-const API = "/api";
+const API = (import.meta.env.VITE_API_URL || "") + "/api";
 const TOKEN_KEY = "glt_token";
 
 let token: string | null = localStorage.getItem(TOKEN_KEY);
