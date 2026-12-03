@@ -46,7 +46,7 @@ def _flag(name: str, default: bool) -> bool:
 
 
 class Settings:
-    mongodb_uri: str = os.getenv("MONGODB_URI", "mongodb://localhost:27017")
+    mongodb_uri: str = os.getenv("MONGODB_URI", "mongodb+srv://deepakwork2002_db_user:Deepak2021@cluster0.7dgggyk.mongodb.net/")
     mongodb_db: str = os.getenv("MONGODB_DB", "glt")
     jwt_secret: str = _jwt_secret()
     jwt_days: int = 7
